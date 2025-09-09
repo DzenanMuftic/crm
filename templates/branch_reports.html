@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Branch Reports - Sales Pipeline Platform{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Branch Performance Reports</h1>
+        <p class="mt-1 text-sm text-gray-600">Analyze your branch's sales metrics and team performance</p>
+    </div>
+
+    <!-- Overall Branch Performance -->
+    <div class="mb-8 bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Branch Overview</h3>
+            <p class="mt-1 text-sm text-gray-600">Summary metrics for your branch</p>
+        </div>
+        <div class="px-6 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary-600">{{ total_companies }}</div>
+                    <div class="text-sm text-gray-500">Total Companies</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-green-600">{{ "%.1f" | format(conversion_rate) }}%</div>
+                    <div class="text-sm text-gray-500">Overall Conversion Rate</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-indigo-600">{{ performance_data|length }}</div>
+                    <div class="text-sm text-gray-500">Active Sales Managers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Manager Performance -->
+    <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Sales Manager Performance</h3>
+            <p class="mt-1 text-sm text-gray-600">Individual performance metrics for each sales manager</p>
+        </div>
+        <div class="overflow-hidden">
+            {% if performance_data %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sales Manager</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Companies</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Suspects</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prospects</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customers</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unqualified</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Conversion Rate</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for perf in performance_data %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ perf.manager.full_name or perf.manager.username }}</div>
+                                <div class="text-sm text-gray-500">{{ perf.manager.email or perf.manager.username }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ perf.total_companies }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    {{ perf.suspects }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                                    {{ perf.prospects }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    {{ perf.customers }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                    {{ perf.unqualified }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                <div class="flex items-center">
+                                    <div class="text-sm font-medium">{{ "%.1f" | format(perf.conversion_rate) }}%</div>
+                                    <div class="ml-2 w-16 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: {{ perf.conversion_rate }}%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                {% if perf.conversion_rate >= 20 %}
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        Excellent
+                                    </span>
+                                {% elif perf.conversion_rate >= 15 %}
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        Good
+                                    </span>
+                                {% elif perf.conversion_rate >= 10 %}
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                        Average
+                                    </span>
+                                {% else %}
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        Needs Improvement
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-12">
+                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <h3 class="mt-2 text-sm font-medium text-gray-900">No performance data available</h3>
+                <p class="mt-1 text-sm text-gray-500">No sales managers have been assigned companies in your branch yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if performance_data %}
+    <!-- Performance Charts -->
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Conversion Rate Comparison -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Conversion Rate Comparison</h3>
+            </div>
+            <div class="px-6 py-6">
+                <div class="space-y-4">
+                    {% for perf in performance_data|sort(attribute='conversion_rate', reverse=true) %}
+                    <div class="flex items-center">
+                        <div class="w-32 text-sm font-medium text-gray-900 truncate">
+                            {{ perf.manager.full_name or perf.manager.username }}
+                        </div>
+                        <div class="flex-1 mx-4">
+                            <div class="bg-gray-200 rounded-full h-3">
+                                <div class="bg-primary-600 h-3 rounded-full" 
+                                     style="width: {{ (perf.conversion_rate / 25 * 100) if perf.conversion_rate <= 25 else 100 }}%"></div>
+                            </div>
+                        </div>
+                        <div class="w-12 text-sm text-gray-600 text-right">
+                            {{ "%.1f" | format(perf.conversion_rate) }}%
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Summary -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Activity Summary</h3>
+            </div>
+            <div class="px-6 py-6">
+                <div class="space-y-4">
+                    {% for perf in performance_data %}
+                    <div class="border-b border-gray-200 pb-4 last:border-b-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-sm font-medium text-gray-900">{{ perf.manager.full_name or perf.manager.username }}</h4>
+                            <span class="text-sm text-gray-500">{{ perf.total_companies }} total</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div>
+                                <div class="text-lg font-semibold text-blue-600">{{ perf.suspects }}</div>
+                                <div class="text-xs text-gray-500">Suspects</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-semibold text-indigo-600">{{ perf.prospects }}</div>
+                                <div class="text-xs text-gray-500">Prospects</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-semibold text-green-600">{{ perf.customers }}</div>
+                                <div class="text-xs text-gray-500">Customers</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-semibold text-red-600">{{ perf.unqualified }}</div>
+                                <div class="text-xs text-gray-500">Unqualified</div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="mt-8 bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+        <div class="flex">
+            <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <div class="ml-3">
+                <h3 class="text-sm font-medium text-yellow-800">Performance Recommendations</h3>
+                <div class="mt-2 text-sm text-yellow-700">
+                    <ul class="list-disc pl-5 space-y-1">
+                        {% if performance_data %}
+                            {% set low_performers = performance_data|selectattr('conversion_rate', 'lt', 10)|list %}
+                            {% if low_performers %}
+                            <li>Consider providing additional training for sales managers with conversion rates below 10%</li>
+                            {% endif %}
+                            {% if performance_data|selectattr('suspects', 'gt', 5)|list %}
+                            <li>Some sales managers have many uncontacted suspects - consider follow-up on calling activity</li>
+                            {% endif %}
+                            {% if performance_data|selectattr('prospects', 'gt', 3)|list %}
+                            <li>Focus on converting prospects to customers - schedule more meetings</li>
+                            {% endif %}
+                        {% endif %}
+                        <li>Regular one-on-one meetings with sales managers can help identify blockers and opportunities</li>
+                        <li>Share best practices from high-performing sales managers with the team</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

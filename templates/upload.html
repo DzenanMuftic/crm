@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Data - Sales Pipeline Platform{% endblock %}
+
+{% block content %}
+<div class="fade-in max-w-3xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Upload Company Data</h1>
+        <p class="mt-1 text-sm text-gray-600">Import company data from Excel or CSV files</p>
+    </div>
+
+    <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">File Upload</h3>
+            <p class="mt-1 text-sm text-gray-600">Select an Excel (.xlsx, .xls) or CSV file containing company data</p>
+        </div>
+        <div class="px-6 py-6">
+            <form action="{{ url_for('main.upload_data') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <div>
+                    <label for="file" class="block text-sm font-medium text-gray-700">Choose File</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md hover:border-gray-400 transition-colors">
+                        <div class="space-y-1 text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="flex text-sm text-gray-600">
+                                <label for="file" class="relative cursor-pointer bg-white rounded-md font-medium text-primary-600 hover:text-primary-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary-500">
+                                    <span>Upload a file</span>
+                                    <input id="file" name="file" type="file" accept=".xlsx,.xls,.csv" required class="sr-only">
+                                </label>
+                                <p class="pl-1">or drag and drop</p>
+                            </div>
+                            <p class="text-xs text-gray-500">Excel or CSV files up to 16MB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-md p-4">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="ml-3 text-sm text-blue-700">
+                            <h3 class="font-medium">File Format Requirements</h3>
+                            <div class="mt-2 text-sm">
+                                <p class="mb-2">Your file should contain the following columns (column order doesn't matter):</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><strong>Name/Company Name:</strong> Required - The company name</li>
+                                    <li><strong>Address:</strong> Optional - Company address</li>
+                                    <li><strong>Municipality/City:</strong> Optional - City or region</li>
+                                    <li><strong>Industry:</strong> Optional - Business sector</li>
+                                    <li><strong>Revenue:</strong> Optional - Annual revenue (numbers only)</li>
+                                    <li><strong>Employees:</strong> Optional - Number of employees</li>
+                                    <li><strong>Profit/Loss:</strong> Optional - Profit or loss amount</li>
+                                </ul>
+                                <p class="mt-2 text-xs">Note: The system will automatically match column names and handle various formats.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-primary-600 text-white px-6 py-2 rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed" id="uploadBtn">
+                        Upload and Import
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sample Data Template -->
+    <div class="mt-8 bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Sample Data Template</h3>
+            <p class="mt-1 text-sm text-gray-600">Use this as a reference for formatting your data</p>
+        </div>
+        <div class="px-6 py-6">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company Name</th>
+                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Municipality</th>
+                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Industry</th>
+                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Revenue</th>
+                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Employees</th>
+                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Profit/Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-3 py-2 text-sm text-gray-900">Tech Solutions Inc</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">123 Business Ave</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">Austin</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">Technology</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">250000</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">8</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">50000</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-3 py-2 text-sm text-gray-900">BuildRight Construction</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">456 Builder St</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">Houston</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">Construction</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">800000</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">25</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">-20000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('file');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const form = document.querySelector('form');
+    
+    // Handle file selection display
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const fileInfo = document.querySelector('.text-center');
+            fileInfo.innerHTML = `
+                <svg class="mx-auto h-12 w-12 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <p class="mt-2 text-sm text-gray-600">Selected: <span class="font-medium">${file.name}</span></p>
+                <p class="text-xs text-gray-500">Size: ${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+            `;
+        }
+    });
+    
+    // Handle form submission
+    form.addEventListener('submit', function(e) {
+        uploadBtn.disabled = true;
+        uploadBtn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Processing...
+        `;
+    });
+    
+    // Drag and drop functionality
+    const dropZone = document.querySelector('.border-dashed');
+    
+    dropZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        dropZone.classList.add('border-primary-500', 'bg-primary-50');
+    });
+    
+    dropZone.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary-500', 'bg-primary-50');
+    });
+    
+    dropZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary-500', 'bg-primary-50');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileInput.files = files;
+            fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
+});
+</script>
+{% endblock %}

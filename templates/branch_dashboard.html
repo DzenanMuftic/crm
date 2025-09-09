@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}Branch Dashboard - Sales Pipeline Platform{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Branch Dashboard</h1>
+        <p class="mt-1 text-sm text-gray-600">Manage your branch's sales pipeline and team performance</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Total Assigned</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ stats.total_assigned }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Suspects</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ stats.suspects }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Prospects</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ stats.prospects }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Customers</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ stats.customers }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Unqualified</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ stats.unqualified }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Assignment Section -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Assign to Sales Managers</h3>
+                <p class="mt-1 text-sm text-gray-600">Delegate companies to your sales team</p>
+            </div>
+            <div class="px-6 py-4">
+                {% if assignable_companies %}
+                <form action="{{ url_for('branch.assign_to_sales') }}" method="POST" class="space-y-4">
+                    <div>
+                        <label class="text-sm font-medium text-gray-700 mb-2 block">Companies to Assign</label>
+                        <div class="max-h-48 overflow-y-auto border border-gray-200 rounded-md">
+                            {% for company in assignable_companies %}
+                            <label class="flex items-start p-3 hover:bg-gray-50 {% if not loop.last %}border-b border-gray-100{% endif %}">
+                                <input type="checkbox" name="company_ids[]" value="{{ company.id }}" class="mt-1 h-4 w-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
+                                <div class="ml-3 flex-1">
+                                    <div class="text-sm font-medium text-gray-900">{{ company.name }}</div>
+                                    <div class="text-xs text-gray-500">
+                                        {{ company.municipality or 'Unknown location' }} | 
+                                        {% if company.get_suggested_products_list() %}
+                                            Suggested: {{ company.get_suggested_products_list() | join(', ') }}
+                                        {% else %}
+                                            No suggestions
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="text-sm font-medium text-gray-700">Assign to Sales Manager</label>
+                        <select name="sales_manager_id" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md">
+                            <option value="">Select a sales manager</option>
+                            {% for manager in sales_managers %}
+                            <option value="{{ manager.id }}">{{ manager.full_name or manager.username }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button type="button" onclick="toggleAllCompanies()" class="text-sm text-primary-600 hover:text-primary-500">Select All</button>
+                        <button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
+                            Assign Selected
+                        </button>
+                    </div>
+                </form>
+                {% else %}
+                <p class="text-gray-500 text-sm">No companies available for assignment.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Sales Team Performance -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Sales Team Performance</h3>
+                <p class="mt-1 text-sm text-gray-600">Individual sales manager statistics</p>
+            </div>
+            <div class="px-6 py-4">
+                {% if sales_performance %}
+                <div class="space-y-4">
+                    {% for perf in sales_performance %}
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-medium text-gray-900">{{ perf.manager.full_name or perf.manager.username }}</h4>
+                            <span class="text-sm text-gray-500">{{ perf.total }} total</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div>
+                                <div class="text-lg font-semibold text-blue-600">{{ perf.suspects }}</div>
+                                <div class="text-xs text-gray-500">Suspects</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-semibold text-indigo-600">{{ perf.prospects }}</div>
+                                <div class="text-xs text-gray-500">Prospects</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-semibold text-green-600">{{ perf.customers }}</div>
+                                <div class="text-xs text-gray-500">Customers</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-semibold text-red-600">{{ perf.unqualified }}</div>
+                                <div class="text-xs text-gray-500">Unqualified</div>
+                            </div>
+                        </div>
+                        {% if perf.total > 0 %}
+                        <div class="mt-2 bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: {{ (perf.customers / perf.total * 100) }}%"></div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">{{ "%.1f" | format(perf.customers / perf.total * 100) }}% conversion rate</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-gray-500 text-sm">No sales managers have been assigned companies yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="mt-8 bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Recent Branch Activities</h3>
+            <p class="mt-1 text-sm text-gray-600">Latest updates from your sales team</p>
+        </div>
+        <div class="px-6 py-4">
+            {% if recent_activities %}
+            <div class="flow-root">
+                <ul class="-mb-8">
+                    {% for activity in recent_activities %}
+                    <li>
+                        <div class="relative pb-8">
+                            {% if not loop.last %}
+                            <span class="absolute top-5 left-5 -ml-px h-full w-0.5 bg-gray-200" aria-hidden="true"></span>
+                            {% endif %}
+                            <div class="relative flex items-start space-x-3">
+                                <div class="relative">
+                                    <div class="h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center">
+                                        <svg class="h-5 w-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            {% if activity.action_type == 'status_change' %}
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            {% elif activity.action_type == 'meeting_scheduled' %}
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                            {% else %}
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            {% endif %}
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div>
+                                        <div class="text-sm">
+                                            <span class="font-medium text-gray-900">{{ activity.user.full_name or activity.user.username }}</span>
+                                        </div>
+                                        <p class="mt-0.5 text-sm text-gray-500">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') }}</p>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-700">
+                                        <p>{{ activity.details }}</p>
+                                        <p class="font-medium">{{ activity.company.name }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% else %}
+            <p class="text-gray-500 text-sm">No recent activities in your branch.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAllCompanies() {
+    const checkboxes = document.querySelectorAll('input[name="company_ids[]"]');
+    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+    
+    checkboxes.forEach(cb => {
+        cb.checked = !allChecked;
+    });
+    
+    event.target.textContent = allChecked ? 'Select All' : 'Deselect All';
+}
+
+// Form validation
+document.querySelector('form[action*="assign_to_sales"]')?.addEventListener('submit', function(e) {
+    const checkedCompanies = document.querySelectorAll('input[name="company_ids[]"]:checked');
+    const salesManager = document.querySelector('select[name="sales_manager_id"]');
+    
+    if (checkedCompanies.length === 0) {
+        e.preventDefault();
+        alert('Please select at least one company to assign.');
+        return;
+    }
+    
+    if (!salesManager.value) {
+        e.preventDefault();
+        alert('Please select a sales manager.');
+        return;
+    }
+    
+    if (!confirm(`Assign ${checkedCompanies.length} companies to ${salesManager.options[salesManager.selectedIndex].text}?`)) {
+        e.preventDefault();
+    }
+});
+</script>
+{% endblock %}
