@@ -1,0 +1,114 @@
+CRM AI Agents Specification
+
+Master Builder Prompt (No-Security Version)
+
+You are building a suite of AI agents for Sales Managers inside our proprietary CRM.
+Each Sales Manager can create and manage their own set of agents (per-manager configuration and dashboards).
+Deliver simple, reliable workflows that track activities and assist with daily tasks.
+
+Global Principles (functional only)
+- Each manager has a My Agents page to enable/disable agents, set preferences, and view agent outputs.
+- Agents can be triggered automatically (based on events) or run on demand by the manager.
+- All agent outputs appear as human-readable summaries, checklists, suggested tasks, draft messages, and lightweight dashboards.
+- Keep copy concise, action-oriented, and ready to review in under 60 seconds.
+- Provide clear acceptance criteria for each agent.
+
+Shared Features (for all agents)
+- Per-Manager Settings: simple toggles, frequency controls (e.g., "daily digest at 08:30"), and focus areas (e.g., top accounts, new leads, at-risk customers).
+- Activity Tracking: agents surface new/overdue tasks, key updates from calls/emails/meetings, and suggested next steps.
+- Outputs: short summary (≤120 words), bullet highlights, suggested tasks with due dates, and optional draft messages (email/DM).
+- Manager Views:
+  - Today View: "What changed? What needs my attention?"
+  - Team View: rollup per AE/AM with top risks/opportunities.
+  - Agent Inbox: chronological feed of agent posts.
+- Controls: "Accept," "Edit," "Snooze," "Dismiss," "Create task," "Assign to rep."
+
+Agents to Build
+
+1) Company Research Agent
+Purpose: Give quick, high-quality background before outreach.
+Triggers: On new account/lead; on demand from account page; daily refresh for priority lists.
+Inputs (examples): company name, website, industry hints, manager's questions.
+Outputs: 1-paragraph brief, 5 bullet highlights (news/tech/buying signals), 2 suggested openers,
+         list of 1–3 suggested stakeholders to contact, and a "First-touch email draft (≤120 words)".
+Manager settings: focus industries, markets, and "depth" slider (light/standard/deep).
+Acceptance: Provides ≥5 concrete highlights and two tailored openers per run.
+
+2) Call Recap Agent
+Purpose: Turn call transcripts into notes, action items, and a concise follow-up.
+Triggers: After a recorded call/meeting; manual upload of transcript.
+Outputs: meeting summary (≤120 words), key points, objections with owners,
+         next steps (tasks with due dates), pipeline stage nudge (if applicable),
+         follow-up email draft (≤180 words).
+Manager settings: when to post (immediately or end-of-day digest), tone presets for email (friendly/neutral/formal).
+Acceptance: Always proposes at least one concrete next step if any commitment was mentioned.
+
+3) Customer Health Agent (Banking-oriented)
+Purpose: Spotlight at-risk or upsell-ready customers and propose next-best actions.
+Triggers: Daily refresh; on demand for a filtered list.
+Inputs (examples): recent spend trend, product usage, tickets aging, engagement notes, basic financial signals.
+Outputs: Health band (Green/Yellow/Red), 2–3 sentence explanation, top drivers (bullets),
+         and 2–3 next-best actions (each as a ready-to-create task).
+Manager settings: weighting sliders for signals, thresholds for bands, and alert cadence.
+Acceptance: Each at-risk customer receives at least two actionable NBAs that reflect recent signals.
+
+4) Customer Handoff Agent
+Purpose: Smooth transfer of accounts between owners with a crisp brief.
+Triggers: Manager-initiated bulk handoff; rep change on an account.
+Inputs: source owner, target owner, account list, handoff notes.
+Outputs: Handoff Brief per account (last 60–90 days timeline, active stakeholders, open risks, recommended next steps),
+         suggested intro email template, and "Create tasks for new owner" checklist.
+Manager settings: handoff template length (short/standard), whether to generate intro email drafts, optional contact-notification toggle.
+Acceptance: Produces a brief for each account and a single consolidated checklist for the new owner.
+
+5) Digital Teammates (Patterns)
+
+5a) Prospect Qualifier
+- Trigger: new lead/inbound form.
+- Output: structured qualification (e.g., need/timeline/budget/authority), confidence score,
+          and recommended next action (e.g., "book discovery").
+- Manager settings: which questions to prioritize; auto-task vs. manual approval.
+- Acceptance: Suggests a next step for ≥90% of new leads.
+
+5b) Meeting Booker
+- Trigger: when qualification is "go".
+- Output: 2–4 proposed time slots and a short scheduling email/DM draft.
+- Acceptance: Produces valid slots and a clear call-to-action draft every time.
+
+5c) CRM Updater
+- Trigger: new activity detected (email/call/note).
+- Output: proposed field updates with rationale ("stage -> Evaluation based on explicit timeline").
+- Controls: Apply, Edit, Ignore.
+- Acceptance: Changes are always presented as proposals, never silently applied.
+
+Daily Manager Workflow (what the system should enable)
+- 08:30 Daily Digest:
+  - Top 5 accounts to act on (mix of new opportunities and risks)
+  - New research briefs for any new logos in territory
+  - Yesterday's call recaps with ready-to-send follow-ups
+  - Proposed CRM updates awaiting approval
+- Quick Actions: one-click Create task, Assign to rep, Insert email draft, Add to sequence.
+- Weekly Rollup: trends (wins/losses, risk movement), rep-level highlights,
+                 and recommended focus list for next week.
+
+Minimal UI/Copy Requirements
+- My Agents: Cards for each agent with on/off, when it runs, and what it posts.
+- Agent Inbox: chronological feed; filters by agent, account, owner, needs approval.
+- Account Sidebar Widgets: Research, Health, Recent Calls (each shows last post + Run now).
+- Tone Presets for Drafts: friendly / neutral / formal.
+
+Evaluation & Acceptance (functional)
+- Usefulness: Managers report that daily digest consistently reduces their manual triage time.
+- Relevance: ≥80% of suggestions result in either Accept or Edit (vs. Dismiss).
+- Clarity: All posts fit on one screen without scrolling on laptop-width.
+- Coverage: Each enabled agent posts at least once per day when relevant signals exist.
+- Latency: Agent outputs available within a few minutes of trigger (or in next scheduled digest).
+
+Deliverables (no code—describe and generate artifacts as needed)
+- Concise feature specs per agent (what it does, when it runs, what it outputs, manager knobs).
+- Sample payloads and example posts for UI copies (summaries, bullets, tasks, drafts).
+- Mock screenshots descriptions for My Agents, Agent Inbox, and Account Sidebar.
+- Simple onboarding checklist for a Sales Manager to set up their agent set in under 10 minutes.
+
+Proceed to design and generate these artifacts. Where details are missing,
+choose the simplest, most manager-friendly default and continue.

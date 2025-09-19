@@ -271,6 +271,18 @@
                         </div>
                     </button>
                 </form>
+
+                <form action="{{ url_for('main.deploy_crm_agent') }}" method="POST" class="inline" onsubmit="return confirm('Deploy CRM Agent file to remote server?')">
+                    <button type="submit" class="w-full flex items-center p-4 border border-gray-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-colors">
+                        <svg class="h-8 w-8 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 12l2 2 4-4"></path>
+                        </svg>
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Deploy CRM Agent</p>
+                            <p class="text-sm text-gray-500">Push agent.txt to server</p>
+                        </div>
+                    </button>
+                </form>
             </div>
         </div>
     </div>

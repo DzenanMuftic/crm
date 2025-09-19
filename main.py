@@ -284,3 +284,37 @@ def apply_rules():
         flash(f'Error applying rules: {str(e)}', 'error')
     
     return redirect(url_for('main.hq_dashboard'))
+
+@main_bp.route('/deploy_crm_agent', methods=['POST'])
+@login_required
+@role_required(['HQ'])
+def deploy_crm_agent():
+    """Deploy CRM agent file to remote server"""
+    try:
+        import subprocess
+        import os
+        
+        # Change to the app directory to ensure the script can find the files
+        app_dir = os.path.dirname(os.path.abspath(__file__))
+        
+        # Run the deployment script
+        result = subprocess.run(
+            ['python3', 'deploy_crm_agent.py'],
+            cwd=app_dir,
+            capture_output=True,
+            text=True,
+            timeout=60
+        )
+        
+        if result.returncode == 0:
+            flash('CRM Agent file successfully deployed to remote server!', 'success')
+        else:
+            error_msg = result.stderr or result.stdout or 'Unknown deployment error'
+            flash(f'Deployment failed: {error_msg}', 'error')
+            
+    except subprocess.TimeoutExpired:
+        flash('Deployment timed out. Please check server connectivity.', 'error')
+    except Exception as e:
+        flash(f'Deployment error: {str(e)}', 'error')
+    
+    return redirect(url_for('main.hq_dashboard'))
